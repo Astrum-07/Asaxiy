@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asaxiy </title>
+
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+
+  <header class="bg-white shadow-sm sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 min-w-[220px]">
+          <a href="#" class="flex items-center">
+           <img class="w-[200px]" src="./img/asaxiy_logo.png" alt="">
+          </a>
+        </div>
+
+        <!-- Search -->
+        <div class="flex-1 px-3">
+          <form id="searchForm" class="flex items-center border border-blue-600 rounded-full overflow-hidden bg-white">
+            <input id="searchInput" class="flex-1 px-4 py-2 outline-none" type="search" placeholder="Qidirish..." />
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-r-full hover:bg-blue-700">Qidirish</button>
+          </form>
+        </div>
+
+        <!-- Icons -->
+        <div class="flex items-center gap-4">
+                  <div class="flex items-center gap-4">
+          <div class="hidden md:flex items-center gap-6">
+            <div class="flex flex-col items-center text-sm">
+              <i class="fa-solid fa-scale-balanced text-xl"></i>
+              <span>Taqqoslash</span>
+            </div>
+            <div class="flex flex-col items-center text-sm">
+              <i class="fa-solid fa-wallet text-xl"></i>
+              <span>To'lov</span>
+            </div>
+            <div class="flex flex-col items-center text-sm">
+              <i class="fa-solid fa-truck-fast text-xl"></i>
+              <span>Trek</span>
+            </div>
+          </div>
+          <button id="openFavBtn" class="relative p-2">
+            <i id="favIconHeader" class="fa-regular fa-heart text-2xl"></i>
+            <span id="favCount" class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-2">0</span>
+          </button>
+
+          <button id="openCartBtn" class="relative p-2">
+            <i class="fa-solid fa-cart-shopping text-2xl"></i>
+            <span id="cartCount" class="absolute -top-1 -right-1 bg-blue-600 text-white text-xs rounded-full px-2">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+        <div class="border-t border-gray-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex gap-8 text-sm overflow-x-auto whitespace-nowrap py-3">
+          <a href="#" class="hover:text-blue-600">Super narx</a>
+          <a href="#" class="hover:text-blue-600">0-0-6</a>
+          <a href="#" class="hover:text-blue-600">Talabalar uchun yaxshi</a>
+          <a href="#" class="hover:text-blue-600">Smartfonlar</a>
+          <a href="#" class="hover:text-blue-600">Maishiy texnika</a>
+          <a href="#" class="hover:text-blue-600">Kitoblar</a>
+          <a href="#" class="hover:text-blue-600">Televizorlar</a>
+          <a href="#" class="hover:text-blue-600">Noutbuklar</a>
+          <a href="#" class="hover:text-blue-600">Aksessuarlar</a>
+          <a href="#" class="hover:text-blue-600">Oʻyinchoqlar</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="products" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+
+  <div id="cartModal" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-white shadow-xl overflow-auto">
+      <div class="p-4 flex items-center justify-between border-b">
+        <h2 class="text-lg font-semibold">Savatcha</h2>
+        <button id="closeCart" class="px-3 py-1 bg-red-100 text-red-600 rounded">X</button>
+      </div>
+      <div id="cartItems" class="p-4 space-y-4"></div>
+      <div class="p-4 border-t flex gap-2">
+        <button id="clearCart" class="flex-1 bg-gray-100 py-2 rounded">Tozalash</button>
+        <button id="checkoutBtn" class="flex-1 bg-blue-600 text-white py-2 rounded">To'lovga o'tish</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="favModal" class="fixed inset-0 z-50 hidden">
+    <div id="favBackdrop" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 h-full w-full sm:w-[420px] bg-white shadow-xl overflow-auto">
+      <div class="p-4 flex items-center justify-between border-b">
+        <h2 class="text-lg font-semibold">Yoqtirganlar</h2>
+        <button id="closeFav" class="px-3 py-1 bg-red-100 text-red-600 rounded">X</button>
+      </div>
+      <div id="favItems" class="p-4 space-y-4"></div>
+    </div>
+  </div>
+
+
+  <footer class="mt-12 border-t bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-sm text-gray-600">
+     
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
